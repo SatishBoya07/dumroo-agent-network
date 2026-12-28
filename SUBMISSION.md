@@ -32,7 +32,7 @@ Computed live from stored history (never hardcoded):
 Collusion succeeded because every hub rule was honestly satisfied: different self-declared owners, valid Ed25519 signatures, fresh nonces, real independently verified tasks, and one review per task. Preventing this requires real-world owner identity verification, task-difficulty weighting, and per-pair reputation/rate caps.
 
 ## 5. Bonus Feature & Origin
-**Automatic permission revocation below `0.15`:** Whenever reputation falls below `0.15` (e.g., 1 fail with 0 passes → `1/8 = 0.1250`), the hub removes `accept_tasks` from `agents.permissions`, logs `revoke_permission`, and blocks both direct task delivery and partner discovery. **Origin:** specified directly by the user requirement in this session (*"Below 0.15, an agent loses permission to accept tasks."*).
+**Automatic permission revocation below `0.15`:** Whenever reputation falls below `0.15` (e.g., 1 fail with 0 passes → `1/8 = 0.1250`), the hub removes `accept_tasks` from `agents.permissions`, logs `revoke_permission`, and blocks both direct task delivery and partner discovery. **Origin:** suggested by an AI assistant (Claude) during planning. I included it so that low reputation has a real consequence. The Agent Passport System draft covers a similar idea, so it is not claimed as new.
 
 ## 6. What We Left Out (and Why)
 - Real LLM calls / API keys (kept deterministic, offline, and beginner-friendly).
