@@ -190,6 +190,23 @@ CUSTOM_CSS = """
         color: #475569;
         margin-top: 0.15rem;
     }
+    .agent-skills {
+        font-size: 0.85rem;
+        color: #334155;
+        margin: 0.25rem 0 0.5rem 0;
+    }
+    .skill-chip {
+        display: inline-block;
+        background: #EEF2FF;
+        color: #3730A3;
+        border: 1px solid #C7D2FE;
+        font-size: 0.76rem;
+        font-weight: 650;
+        padding: 0.12rem 0.5rem;
+        border-radius: 999px;
+        margin-right: 0.3rem;
+        margin-top: 0.2rem;
+    }
     .status-pill {
         display: inline-block;
         font-size: 0.75rem;
@@ -479,6 +496,13 @@ def _render_agent_card(agent: dict) -> None:
 
     can_perms = list(agent["permissions"])
     cannot_perms = [p for p in PERMISSION_LABELS if p not in can_perms]
+    skills_html = (
+        "".join(
+            f'<span class="skill-chip">{html.escape(s.replace("_", " "))}</span>'
+            for s in agent["skills"]
+        )
+        or "<span>None</span>"
+    )
 
     can_html = (
         "".join(f'<div class="perm-item">&#10003; {html.escape(_perm_label(p))}</div>' for p in can_perms)
@@ -499,6 +523,7 @@ def _render_agent_card(agent: dict) -> None:
                 </div>
                 <span class="status-pill {status_cls}">{status_text}</span>
             </div>
+            <div class="agent-skills"><strong>Skills:</strong> {skills_html}</div>
             <div class="rep-row">
                 <span class="rep-score">{rep:.4f}</span>
                 <span class="rep-meta">{bd['passes']}p / {bd['fails']}f &middot; rev +{bd['review_pos_weight']:.1f} / -{bd['review_neg_weight']:.1f}</span>
