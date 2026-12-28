@@ -1,0 +1,4 @@
+# Core CLI commands use only the Python standard library.
+# These packages are needed for the dashboard and test suite:
+streamlit>=1.40
+pytest>=8.0
